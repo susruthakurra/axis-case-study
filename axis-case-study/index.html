@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AXIS – A Wearable Stress Pattern Detection System</title>
+  <meta name="description" content="A Design Thinking case study detailing the development of AXIS, a wearable stress pattern detection system created by Team AXIS.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sticky Header Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">AXIS</a>
+      <ul class="nav-links">
+        <li><a href="#understanding" class="nav-link">The Problem</a></li>
+        <li><a href="#overview" class="nav-link">Overview</a></li>
+        <li><a href="#journey" class="nav-link">Journey</a></li>
+        <li><a href="#insights" class="nav-link">Research</a></li>
+        <li><a href="#concepts" class="nav-link">Concepts</a></li>
+        <li><a href="#architecture" class="nav-link">Architecture</a></li>
+        <li><a href="#app" class="nav-link">App Tour</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+      </ul>
+      <div class="progress-bar"></div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <canvas class="hero-canvas" id="hero-wave-canvas"></canvas>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-tag">Team AXIS &bull; Spring 2026</div>
+          <div class="hero-title-group">
+            <h1>AXIS</h1>
+            <p class="hero-subtitle">A Wearable Stress Pattern Detection System</p>
+          </div>
+          <p class="hero-tagline">Helping students and young professionals detect mounting stress patterns before they become overwhelming. Enabling quiet, screen-free self-regulation through intelligent haptic biofeedback.</p>
+          <div class="hero-cta-group">
+            <a href="#understanding" class="btn btn-primary">Explore Our Journey</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="product-render-wrapper">
+            <img class="product-render-img" src="assets/axis_front_render.png" alt="AXIS Wearable Front Render" width="400" height="400">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: UNDERSTANDING THE PROBLEM -->
+  <section class="section-padding" id="understanding" style="border-top: var(--border-light);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-meta">The Problem Context</span>
+        <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Understanding the Problem</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">Stress and anxiety are often invisible. Here is how they impact our target audiences and how physiology helps us detect them.</p>
+      </div>
+
+      <div class="problem-grid">
+        <div class="problem-card">
+          <span class="section-meta" style="color: var(--accent-brown);">01</span>
+          <h3 class="card-title">What is Stress?</h3>
+          <p class="card-desc">Stress is the body's natural response to demanding situations or pressure. It activates the sympathetic nervous system, releasing hormones like cortisol and adrenaline. This fight-or-flight shift instantly elevates heart rate and prepares muscles for action.</p>
+        </div>
+        <div class="problem-card">
+          <span class="section-meta" style="color: var(--accent-dark);">02</span>
+          <h3 class="card-title">What is Anxiety?</h3>
+          <p class="card-desc">Anxiety is a persistent, future-focused feeling of worry or apprehension, often lingering even when no physical threat is present. When anxiety spikes rapidly, it can trigger sudden, intense physical symptoms like panic attacks and shortness of breath.</p>
+        </div>
+        <div class="problem-card">
+          <span class="section-meta" style="color: var(--highlight-sage);">03</span>
+          <h3 class="card-title">What is ADHD?</h3>
+          <p class="card-desc">Attention-Deficit/Hyperactivity Disorder involves challenges with executive dysfunction and sensory regulation. Sensory overstimulation can lead to quiet, internal stress build-ups that users struggle to recognize or communicate before reaching sensory overload.</p>
+        </div>
+      </div>
+
+      <div class="detection-explanation">
+        <div class="detection-split">
+          <div>
+            <h3 class="card-title" style="font-size: 1.85rem;">Can Stress Be Detected?</h3>
+            <p class="card-desc" style="line-height: 1.7; margin-bottom: 1.5rem;">
+              Yes, absolutely. Validated physiological research indicates that autonomic physical shifts occur in our bodies 5 to 10 minutes before we consciously recognize the emotional feeling of stress. By continuously monitoring these subtle biological markers, we can spot rising stress levels early enough to practice quiet self-regulation.
+            </p>
+            <div class="indicators-list">
+              <div class="indicator-mini-card">
+                <h4>📊 HRV Shifts</h4>
+                <p class="card-desc" style="font-size: 0.85rem;">The intervals between individual heartbeats become rigid and uniform under autonomic sympathetic stress.</p>
+              </div>
+              <div class="indicator-mini-card">
+                <h4>Sweat Conductance</h4>
+                <p class="card-desc" style="font-size: 0.85rem;">Sweat gland activity rises instantly in response to emotional arousal, raising skin electrical conductivity (GSR).</p>
+              </div>
+              <div class="indicator-mini-card">
+                <h4>🌡️ Temperature Drops</h4>
+                <p class="card-desc" style="font-size: 0.85rem;">Blood flow shifts from skin extremities to core organs during high anxiety, causing peripheral skin temperature to drop.</p>
+              </div>
+              <div class="indicator-mini-card">
+                <h4>🏃 Restless Movement</h4>
+                <p class="card-desc" style="font-size: 0.85rem;">Subconscious tremors, hand tapping, or restless physical behaviors are captured by high-precision motion sensors.</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <!-- HRV EXPLANATION & DIAGRAM -->
+            <div class="hrv-visualizer-box">
+              <h3 class="card-title" style="font-size: 1.25rem;">Demystifying Heart Rate Variability (HRV)</h3>
+              <p class="card-desc" style="font-size: 0.9rem; margin-bottom: 1.5rem;">
+                Even when your heart beats at the same average rate, the time between individual heartbeats changes slightly. These small variations are called Heart Rate Variability (HRV). Research shows that stress often reduces these variations, making HRV a useful indicator of emotional and physiological state.
+              </p>
+              
+              <div class="hrv-split">
+                <div class="hrv-chart-pane">
+                  <h4 style="color: var(--highlight-sage); font-size: 0.9rem;">Rested State (High HRV)</h4>
+                  <canvas id="hrv-rested-canvas" class="hrv-svg-graph"></canvas>
+                  <p class="card-desc" style="font-size: 0.75rem; text-align: center; margin-top: 0.5rem;">Highly variable intervals (e.g., 820ms, 740ms) show a healthy, balanced autonomic state.</p>
+                </div>
+                <div class="hrv-chart-pane">
+                  <h4 style="color: var(--accent-brown); font-size: 0.9rem;">Stressed State (Low HRV)</h4>
+                  <canvas id="hrv-stressed-canvas" class="hrv-svg-graph"></canvas>
+                  <p class="card-desc" style="font-size: 0.75rem; text-align: center; margin-top: 0.5rem;">Rigid, highly uniform intervals (e.g., 750ms, 751ms) reflect sympathetic fight-or-flight stress.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION – PROJECT OVERVIEW -->
+  <section class="section-padding" id="overview" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="overview-grid">
+        <div class="overview-problem">
+          <span class="section-meta">Overview</span>
+          <h2 class="section-title">The Challenge of Delayed Stress Awareness</h2>
+          <p class="section-subtitle" style="margin-bottom: 2rem;">When studying or working under tight deadlines, most of us only notice our stress level after it becomes completely overwhelming. We wanted to design a non-intrusive, screen-free wearable system to help people catch these mounting stress patterns and guide them toward self-regulation quietly.</p>
+          <div class="overview-problem-quote">
+            "During interviews, we noticed that many students and young professionals repeatedly focus so heavily on their tasks that they miss their body's early warnings entirely."
+          </div>
+        </div>
+        <div class="overview-deliverables">
+          <h3 class="card-title">Project Scope</h3>
+          <p class="card-desc" style="margin-bottom: 1.5rem;">Over our 12-week design cycle, our team collaboratively focused on the following key areas:</p>
+          <div class="deliverables-list">
+            <div class="deliverable-item"><span class="deliverable-bullet"></span>User Surveys</div>
+            <div class="deliverable-item"><span class="deliverable-bullet"></span>Primary Interviews</div>
+            <div class="deliverable-item"><span class="deliverable-bullet"></span>Expert Consultations</div>
+            <div class="deliverable-item"><span class="deliverable-bullet"></span>Problem Canvas Mappings</div>
+            <div class="deliverable-item"><span class="deliverable-bullet"></span>Solution Evaluation</div>
+            <div class="deliverable-item"><span class="deliverable-bullet"></span>System Flowcharts</div>
+            <div class="deliverable-item"><span class="deliverable-bullet"></span>Component Mappings</div>
+            <div class="deliverable-item"><span class="deliverable-bullet"></span>App UX Wireframing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION – OUR JOURNEY (VERTICAL TIMELINE) -->
+  <section class="section-padding timeline-section" id="journey">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-meta">Timeline</span>
+        <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Our Design Thinking Journey</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">A step-by-step breakdown of how our project evolved from initial problem discovery to product architectures.</p>
+      </div>
+
+      <div class="timeline-container">
+        <div class="timeline-line"></div>
+        <div class="timeline-progress"></div>
+
+        <!-- Week 1 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-week">Week 1</div>
+            <h3 class="card-title" style="font-size: 1.15rem;">Discovery</h3>
+            <p class="card-desc">Explored health wearable abandonment and independent living support for older adults.</p>
+          </div>
+        </div>
+
+        <!-- Week 2 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-week">Week 2</div>
+            <h3 class="card-title" style="font-size: 1.15rem;">Secondary Research</h3>
+            <p class="card-desc">Conducted literature reviews on stress physiology, HRV, GSR, panic disorders, and ADHD.</p>
+          </div>
+        </div>
+
+        <!-- Week 3 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-week">Week 3</div>
+            <h3 class="card-title" style="font-size: 1.15rem;">Interviews & Surveys</h3>
+            <p class="card-desc">Distributed a qualitative student survey and gathered direct feedback from target users.</p>
+          </div>
+        </div>
+
+        <!-- Week 4 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-week">Week 4</div>
+            <h3 class="card-title" style="font-size: 1.15rem;">Research Synthesis</h3>
+            <p class="card-desc">Analyzed qualitative and quantitative inputs to map out user triggers, behaviors, and core pain points.</p>
+          </div>
+        </div>
+
+        <!-- Week 5 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-week">Week 5</div>
+            <h3 class="card-title" style="font-size: 1.15rem;">Problem Definition</h3>
+            <p class="card-desc">Constructed our Problem Statement Canvas, pivoting our primary focus toward student stress cycles.</p>
+          </div>
+        </div>
+
+        <!-- Week 6 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-week">Week 6</div>
+            <h3 class="card-title" style="font-size: 1.15rem;">Concept Generation</h3>
+            <p class="card-desc">Brainstormed three core concepts (PatternSense, SilentAnchor, CalmBridge) addressing stress detection.</p>
+          </div>
+        </div>
+
+        <!-- Week 7 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-week">Week 7</div>
+            <h3 class="card-title" style="font-size: 1.15rem;">Concept Evaluation</h3>
+            <p class="card-desc">Created a collaborative evaluation index. PatternSense selected as the most viable direction.</p>
+          </div>
+        </div>
+
+        <!-- Week 8 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-week">Week 8</div>
+            <h3 class="card-title" style="font-size: 1.15rem;">System Architecture</h3>
+            <p class="card-desc">Drafted system diagrams mapping biometric signals, local AI processing, and hardware nodes.</p>
+          </div>
+        </div>
+
+        <!-- Week 9 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-week">Week 9</div>
+            <h3 class="card-title" style="font-size: 1.15rem;">Hardware Stacking</h3>
+            <p class="card-desc">Evaluated optimal sensor configurations, battery profiles, wrist placements, and BLE connectivity.</p>
+          </div>
+        </div>
+
+        <!-- Week 10 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-week">Week 10</div>
+            <h3 class="card-title" style="font-size: 1.15rem;">Academic Synthesis</h3>
+            <p class="card-desc">Compiled our case-study findings into our thesis and designed our final presentation posters.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION – PROBLEM EVOLUTION -->
+  <section class="section-padding" id="evolution" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-meta">Our Process Evolution</span>
+        <h2 class="section-title" style="margin-left: auto; margin-right: auto;">How Our Focus Evolved</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">Our initial ideas redirected as we spent time talking to target users.</p>
+      </div>
+
+      <div class="evolution-row">
+        <!-- Card 1 -->
+        <div class="card evolution-card" style="background: var(--bg-primary);">
+          <div class="evolution-label">Initial Direction</div>
+          <h3 class="card-title">Senior Monitoring</h3>
+          <p class="card-desc">We initially set out to explore independent living and wearable abandonment in seniors, trying to identify early signs of daily struggles.</p>
+        </div>
+
+        <!-- Arrow -->
+        <div class="evolution-arrow-container">
+          <svg class="evolution-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card evolution-card" style="background: var(--bg-primary);">
+          <div class="evolution-label">Key Research Pivot</div>
+          <h3 class="card-title">Stress & Anxiety Realities</h3>
+          <p class="card-desc">During interviews and secondary literature reviews, we realized that stress, severe anxiety, and sensory overstimulation were incredibly common and unaddressed in younger peers.</p>
+        </div>
+
+        <!-- Arrow -->
+        <div class="evolution-arrow-container">
+          <svg class="evolution-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card evolution-card" style="background: rgba(163, 177, 138, 0.08); border-color: var(--highlight-sage);">
+          <div class="evolution-label">Refined Problem Focus</div>
+          <h3 class="card-title">Subconscious Stress Alerting</h3>
+          <p class="card-desc">This made us rethink our original idea. We decided to redirect our efforts toward building a quiet, screenless device that alerts users to mounting autonomic stress before it escalates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION – RESEARCH & DISCOVERY -->
+  <section class="section-padding insights-section" id="insights">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-meta">Research Insights</span>
+        <h2 class="section-title" style="margin-left: auto; margin-right: auto;">What We Discovered</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">Findings from our literature review, 11 survey participants, and consultations with medical experts.</p>
+      </div>
+
+      <div class="research-stats">
+        <div class="stat-box">
+          <div class="stat-number">12+</div>
+          <div class="stat-label">Medical Consultations</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Core Target Domains</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">11</div>
+          <div class="stat-label">Active Student Respondents</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">25+</div>
+          <div class="stat-label">Primary User Interviews</div>
+        </div>
+      </div>
+
+      <div class="insight-grid">
+        <!-- Stat Card 1 -->
+        <div class="card insight-card scroll-reveal">
+          <div class="chart-donut-wrapper">
+            <svg class="chart-donut-svg" width="120" height="120">
+              <circle class="chart-donut-bg" cx="60" cy="60" r="45"></circle>
+              <circle class="chart-donut-fg" cx="60" cy="60" r="45" data-value="73"></circle>
+            </svg>
+            <div class="chart-donut-label">73%</div>
+          </div>
+          <div class="insight-content">
+            <div class="insight-num-tag">Awareness Gap</div>
+            <h3 class="card-title" style="font-size: 1.15rem; margin-bottom: 0.5rem;">Delayed Stress Recognition</h3>
+            <p class="card-desc" style="font-size: 0.9rem;">During interviews, we noticed that most participants recognize their stress levels only after symptoms become severe or unmanageable.</p>
+          </div>
+        </div>
+
+        <!-- Stat Card 2 -->
+        <div class="card insight-card scroll-reveal">
+          <div class="chart-donut-wrapper">
+            <svg class="chart-donut-svg" width="120" height="120">
+              <circle class="chart-donut-bg" cx="60" cy="60" r="45"></circle>
+              <circle class="chart-donut-fg" cx="60" cy="60" r="45" data-value="73"></circle>
+            </svg>
+            <div class="chart-donut-label">73%</div>
+          </div>
+          <div class="insight-content">
+            <div class="insight-num-tag">Anxiety Frequency</div>
+            <h3 class="card-title" style="font-size: 1.15rem; margin-bottom: 0.5rem;">Sudden Panic Attacks</h3>
+            <p class="card-desc" style="font-size: 0.9rem;">Most participants told us they experience sudden, acute stress spikes or physical panic sensations under exam or presentation pressure.</p>
+          </div>
+        </div>
+
+        <!-- Stat Card 3 -->
+        <div class="card insight-card scroll-reveal">
+          <div class="chart-donut-wrapper">
+            <svg class="chart-donut-svg" width="120" height="120">
+              <circle class="chart-donut-bg" cx="60" cy="60" r="45"></circle>
+              <circle class="chart-donut-fg" cx="60" cy="60" r="45" data-value="82"></circle>
+            </svg>
+            <div class="chart-donut-label">82%</div>
+          </div>
+          <div class="insight-content">
+            <div class="insight-num-tag">App Friction</div>
+            <h3 class="card-title" style="font-size: 1.15rem; margin-bottom: 0.5rem;">App Rejection</h3>
+            <p class="card-desc" style="font-size: 0.9rem;">We realized that users reject traditional stress apps because entering daily manual metrics feels like extra chores.</p>
+          </div>
+        </div>
+
+        <!-- Stat Card 4 -->
+        <div class="card insight-card scroll-reveal">
+          <div class="chart-donut-wrapper">
+            <svg class="chart-donut-svg" width="120" height="120">
+              <circle class="chart-donut-bg" cx="60" cy="60" r="45"></circle>
+              <circle class="chart-donut-fg" cx="60" cy="60" r="45" data-value="100"></circle>
+            </svg>
+            <div class="chart-donut-label">100%</div>
+          </div>
+          <div class="insight-content">
+            <div class="insight-num-tag">Calm Openness</div>
+            <h3 class="card-title" style="font-size: 1.15rem; margin-bottom: 0.5rem;">Automated Support</h3>
+            <p class="card-desc" style="font-size: 0.9rem;">Every single student interviewed was open to an automated, screen-free biofeedback tool that works silently in the background.</p>
+          </div>
+        </div>
+
+        <!-- Visual Analytics Dashboard -->
+        <div class="dashboard-visual-analytics scroll-reveal">
+          <span class="section-meta">Research Insights Dashboard</span>
+          <h3 class="card-title" style="font-size: 1.5rem; margin-bottom: 2rem;">Quantitative Research Findings</h3>
+          
+          <div class="analytics-grid">
+            <div class="analytics-chart-box">
+              <h4>Primary Coping Mechanisms in Students</h4>
+              <!-- SVG Bar Chart -->
+              <svg viewBox="0 0 400 200" width="100%" height="150">
+                <!-- Grid Lines -->
+                <line x1="60" y1="20" x2="380" y2="20" stroke="rgba(110, 106, 94, 0.1)"/>
+                <line x1="60" y1="60" x2="380" y2="60" stroke="rgba(110, 106, 94, 0.1)"/>
+                <line x1="60" y1="100" x2="380" y2="100" stroke="rgba(110, 106, 94, 0.1)"/>
+                <line x1="60" y1="140" x2="380" y2="140" stroke="rgba(110, 106, 94, 0.1)"/>
+                <line x1="60" y1="170" x2="380" y2="170" stroke="rgba(110, 106, 94, 0.3)" stroke-width="1.5"/>
+                
+                <!-- Bars -->
+                <rect x="70" y="60" width="40" height="110" rx="3" fill="var(--accent-neutral)"/>
+                <text x="90" y="185" font-family="'Inter', sans-serif" font-size="9" text-anchor="middle" fill="#5F5A54">Social Media</text>
+                <text x="90" y="50" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" text-anchor="middle" fill="#1E1E1E">65%</text>
+
+                <rect x="150" y="100" width="40" height="70" rx="3" fill="var(--accent-neutral)"/>
+                <text x="170" y="185" font-family="'Inter', sans-serif" font-size="9" text-anchor="middle" fill="#5F5A54">Exercise</text>
+                <text x="170" y="90" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" text-anchor="middle" fill="#1E1E1E">42%</text>
+
+                <rect x="230" y="130" width="40" height="40" rx="3" fill="var(--accent-neutral)"/>
+                <text x="250" y="185" font-family="'Inter', sans-serif" font-size="9" text-anchor="middle" fill="#5F5A54">Music/Media</text>
+                <text x="250" y="120" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" text-anchor="middle" fill="#1E1E1E">28%</text>
+
+                <rect x="310" y="145" width="40" height="25" rx="3" fill="var(--highlight-sage)"/>
+                <text x="330" y="185" font-family="'Inter', sans-serif" font-size="9" text-anchor="middle" fill="#5F5A54">Coping Apps</text>
+                <text x="330" y="135" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" text-anchor="middle" fill="#1E1E1E">18%</text>
+              </svg>
+            </div>
+
+            <div class="analytics-chart-box">
+              <h4>Leading Cognitive Stress Triggers</h4>
+              <!-- SVG Bar Chart -->
+              <svg viewBox="0 0 400 200" width="100%" height="150">
+                <line x1="80" y1="20" x2="380" y2="20" stroke="rgba(110, 106, 94, 0.1)"/>
+                <line x1="80" y1="60" x2="380" y2="60" stroke="rgba(110, 106, 94, 0.1)"/>
+                <line x1="80" y1="100" x2="380" y2="100" stroke="rgba(110, 106, 94, 0.1)"/>
+                <line x1="80" y1="140" x2="380" y2="140" stroke="rgba(110, 106, 94, 0.1)"/>
+                <line x1="80" y1="170" x2="380" y2="170" stroke="rgba(110, 106, 94, 0.3)" stroke-width="1.5"/>
+
+                <!-- Horiz bars -->
+                <rect x="80" y="30" width="280" height="20" rx="3" fill="var(--accent-neutral)"/>
+                <text x="70" y="44" font-family="'Inter', sans-serif" font-size="10" text-anchor="end" fill="#5F5A54">Deadlines</text>
+                <text x="340" y="44" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="600" fill="#FFF">92%</text>
+
+                <rect x="80" y="70" width="220" height="20" rx="3" fill="var(--accent-neutral)"/>
+                <text x="70" y="84" font-family="'Inter', sans-serif" font-size="10" text-anchor="end" fill="#5F5A54">Exams</text>
+                <text x="280" y="84" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="600" fill="#FFF">75%</text>
+
+                <rect x="80" y="110" width="160" height="20" rx="3" fill="var(--accent-neutral)"/>
+                <text x="70" y="124" font-family="'Inter', sans-serif" font-size="10" text-anchor="end" fill="#5F5A54">Sensory</text>
+                <text x="220" y="124" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="600" fill="#FFF">55%</text>
+
+                <rect x="80" y="150" width="120" height="20" rx="3" fill="var(--highlight-sage)"/>
+                <text x="70" y="164" font-family="'Inter', sans-serif" font-size="10" text-anchor="end" fill="#5F5A54">Social Env</text>
+                <text x="180" y="164" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="600" fill="#FFF">40%</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION – DESIGN THINKING CANVAS -->
+  <section class="section-padding" id="canvas" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-meta">Synthesis</span>
+        <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Our Problem Definition Canvas</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">Structured framing mapping qualitative student needs, root causes, and reframed design opportunities.</p>
+      </div>
+
+      <div class="canvas-grid">
+        <div class="canvas-note">
+          <div class="canvas-note-header">User & Context</div>
+          <ul class="canvas-note-list">
+            <li>Students and young professionals navigating heavy workloads and deadlines.</li>
+            <li>Prone to sudden stress spikes, panic attacks, and screen fatigue.</li>
+          </ul>
+        </div>
+        <div class="canvas-note">
+          <div class="canvas-note-header">Evidence Base</div>
+          <ul class="canvas-note-list">
+            <li>73% survey confirmation of delayed stress awareness.</li>
+            <li>Consultations with neurologists and doctors confirming biological preceding indicators.</li>
+          </ul>
+        </div>
+        <div class="canvas-note">
+          <div class="canvas-note-header">Pain Points & Needs</div>
+          <ul class="canvas-note-list">
+            <li>App dashboards create cognitive chore load.</li>
+            <li>Screen alerts actively worsen panic sensations.</li>
+            <li>Need a completely private, screens-free grounding stimulus.</li>
+          </ul>
+        </div>
+        <div class="canvas-note">
+          <div class="canvas-note-header">Root Causes</div>
+          <ul class="canvas-note-list">
+            <li>Autonomic physiological changes happen subconsciously inside the nervous system.</li>
+            <li>Intense mental focus blocks active physical self-awareness.</li>
+          </ul>
+        </div>
+        <div class="canvas-note">
+          <div class="canvas-note-header">Impact & Scale</div>
+          <ul class="canvas-note-list">
+            <li>Triggers academic burnout, executive dysfunction, sleep disturbances, and performance drops.</li>
+            <li>Directly drives chronic classroom and workspace anxiety.</li>
+          </ul>
+        </div>
+        <div class="canvas-note">
+          <div class="canvas-note-header">How Might We (HMW)</div>
+          <ul class="canvas-note-list">
+            <li>HMW track physiological stress fluctuations silently in real-time?</li>
+            <li>HMW guide users toward grounding cycles without using screen alerts?</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="canvas-statement-banner">
+        <div class="canvas-statement-tag">Refined Problem Statement</div>
+        <div class="canvas-statement-text">
+          "Students and young professionals experiencing high workload pressure recognize mounting stress and anxiety too late. They need an automated, screenless physiological detection system that gently guides them toward self-regulation before stress becomes overwhelming."
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION – CONCEPT EXPLORATION & SELECTION -->
+  <section class="section-padding" id="concepts">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-meta">Ideation</span>
+        <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Comparing Possible Solutions</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">Evaluating three concepts against critical criteria to establish our final design direction.</p>
+      </div>
+
+      <div class="concept-grid">
+        <!-- Concept 1 -->
+        <div class="card concept-card selected-concept">
+          <span class="selected-badge">Selected Concept</span>
+          <div class="card-icon" style="background: rgba(163, 177, 138, 0.25);">01</div>
+          <h3 class="card-title">PatternSense</h3>
+          <p class="card-desc">An active physiological stress pattern recognition wristband. Gathers heart rate variability, skin temperature, and skin conductance data to flag autonomic anxiety surges.</p>
+          <ul class="concept-features">
+            <li>&bull; Automated pattern mapping</li>
+            <li>&bull; Subconscious haptic prompting</li>
+            <li>&bull; Minimalist screens design</li>
+          </ul>
+        </div>
+
+        <!-- Concept 2 -->
+        <div class="card concept-card">
+          <div class="card-icon">02</div>
+          <h3 class="card-title">SilentAnchor</h3>
+          <p class="card-desc">A tactile desk block or key fob that provides physical breathing patterns using silent, expanding shapes or haptics for active user calming.</p>
+          <ul class="concept-features">
+            <li>&bull; Active tactile grounding</li>
+            <li>&bull; Compact carry configuration</li>
+            <li>&bull; Lacks automated biometric tracking</li>
+          </ul>
+        </div>
+
+        <!-- Concept 3 -->
+        <div class="card concept-card">
+          <div class="card-icon">03</div>
+          <h3 class="card-title">CalmBridge</h3>
+          <p class="card-desc">An automated emergency triggers app. Detects stress spikes via smartwatch models and immediately pings a pre-designated support contact.</p>
+          <ul class="concept-features">
+            <li>&bull; Fast interpersonal routing</li>
+            <li>&bull; Cloud messaging channels</li>
+            <li>&bull; Heightened user privacy concerns</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Comparison Matrix -->
+      <h3 class="card-title" style="margin-bottom: 1.5rem;">Evaluating Our Ideas</h3>
+      <div class="matrix-container">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Proposed Concept</th>
+              <th>Technical Feasibility</th>
+              <th>Efficacy of Calming</th>
+              <th>User Autonomy</th>
+              <th>Overall Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td><strong>PatternSense (Selected)</strong></td>
+              <td><span class="badge-score badge-med">Medium</span></td>
+              <td><span class="badge-score badge-high">High</span></td>
+              <td><span class="badge-score badge-high">High</span></td>
+              <td><strong>8.5 / 10</strong></td>
+            </tr>
+            <tr>
+              <td>SilentAnchor</td>
+              <td><span class="badge-score badge-high">High</span></td>
+              <td><span class="badge-score badge-med">Medium</span></td>
+              <td><span class="badge-score badge-med">Medium</span></td>
+              <td>6.0 / 10</td>
+            </tr>
+            <tr>
+              <td>CalmBridge</td>
+              <td><span class="badge-score badge-high">High</span></td>
+              <td><span class="badge-score badge-low">Low</span></td>
+              <td><span class="badge-score badge-low">Low</span></td>
+              <td>5.5 / 10</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Why chosen -->
+      <div class="why-chosen-block">
+        <h3 class="why-chosen-title">Why We Selected PatternSense</h3>
+        <p class="card-desc" style="line-height: 1.7;">
+          PatternSense directly respects what our target users requested: they do not want another intrusive app shouting notifications at them to breathe. They need automated awareness of patterns they cannot see, built directly on biometrics their bodies produce. The wristband registers these autonomic indicators and delivers subtle, private haptic vibrations to help them self-regulate.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION – FINAL SOLUTION -->
+  <section class="section-padding" id="solution" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-meta">Final Product Concept</span>
+        <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Meet PatternSense</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">A dual wearable and companion application ecosystem mapping stress and guiding regulation.</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card" style="background: var(--bg-primary);">
+          <h3 class="card-title">Autonomic Tracking</h3>
+          <p class="card-desc">Monitors exact heartbeat intervals using optical sensor systems. A reduction in interval variability indicates sympathetic nervous system activation.</p>
+        </div>
+        <div class="card" style="background: var(--bg-primary);">
+          <h3 class="card-title">Galvanic Skin Response</h3>
+          <p class="card-desc">Measures sweat gland electrical conductivity on the skin. Resolves micro-volt fluctuations associated with rapid emotional arousal or panic surges.</p>
+        </div>
+        <div class="card" style="background: var(--bg-primary);">
+          <h3 class="card-title">Temperature & Motion</h3>
+          <p class="card-desc">Correlates peripheral temperature drops (fight-or-flight signatures) with restlessness patterns to filter out general physical exercises.</p>
+        </div>
+        <div class="card" style="background: var(--bg-primary);">
+          <h3 class="card-title">AI Pattern Classifier</h3>
+          <p class="card-desc">A localized algorithm that constructs a personalized biometric baseline. Eliminates general movement noise from true sympathetic distress.</p>
+        </div>
+        <div class="card" style="background: var(--bg-primary);">
+          <h3 class="card-title">Silent Haptic Grounding</h3>
+          <p class="card-desc">Triggers soft, expanding haptic vibrations resembling a calm breathing rhythm when thresholds are crossed, prompting quiet self-regulation.</p>
+        </div>
+        <div class="card" style="background: var(--bg-primary);">
+          <h3 class="card-title">Long-Term Insights</h3>
+          <p class="card-desc">Periodically updates a dashboard log mapping anxiety peaks against calendar events, helping users identify environmental stress triggers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION – SYSTEM ARCHITECTURE DIAGRAMS (INTERACTIVE) -->
+  <section class="section-padding" id="architecture">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-meta">System Design</span>
+        <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Product & Software Architecture</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">Click on any node in the Overall System Architecture diagram below to inspect how it works.</p>
+      </div>
+
+      <div class="architecture-layout">
+        <!-- SVG diagram column -->
+        <div class="diagram-column">
+          <svg class="system-arch-svg" viewBox="0 0 800 360" width="100%" height="100%">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6A5E" />
+              </marker>
+            </defs>
+            <!-- System Blocks -->
+            
+            <!-- PPG Sensor Node -->
+            <g class="interactive-node" id="node-ppg" data-component="ppg">
+              <rect x="20" y="80" width="120" height="70" rx="8" fill="#E7DED1" stroke="#1E1E1E" stroke-width="1.5"/>
+              <text x="80" y="115" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" fill="#1E1E1E" font-size="11">PPG SENSOR</text>
+              <text x="80" y="130" text-anchor="middle" font-family="'Inter', sans-serif" fill="#5F5A54" font-size="9">MAX30102 Optical</text>
+            </g>
+
+            <!-- EDA Sensor Node -->
+            <g class="interactive-node" id="node-eda" data-component="eda">
+              <rect x="20" y="180" width="120" height="70" rx="8" fill="#E7DED1" stroke="#1E1E1E" stroke-width="1.5"/>
+              <text x="80" y="215" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" fill="#1E1E1E" font-size="11">EDA SENSOR</text>
+              <text x="80" y="230" text-anchor="middle" font-family="'Inter', sans-serif" fill="#5F5A54" font-size="9">GSR Contacts</text>
+            </g>
+
+            <!-- Connections to ESP32 -->
+            <path d="M 140 115 L 200 150" fill="none" stroke="#6E6A5E" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <path d="M 140 215 L 200 180" fill="none" stroke="#6E6A5E" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+            <!-- ESP32 Node -->
+            <g class="interactive-node" id="node-esp32" data-component="esp32">
+              <rect x="200" y="130" width="130" height="80" rx="8" fill="#E7DED1" stroke="#1E1E1E" stroke-width="1.5"/>
+              <text x="265" y="165" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" fill="#1E1E1E" font-size="12">ESP32 MCU</text>
+              <text x="265" y="180" text-anchor="middle" font-family="'Inter', sans-serif" fill="#5F5A54" font-size="9">Local Data Processing</text>
+            </g>
+
+            <!-- Connection to Haptics & BLE -->
+            <path d="M 265 210 L 265 250" fill="none" stroke="#6E6A5E" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <path d="M 330 170 L 390 170" fill="none" stroke="#6E6A5E" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+            <!-- Haptic Vibe node -->
+            <g class="interactive-node" id="node-vibe" data-component="vibe">
+              <rect x="200" y="250" width="130" height="60" rx="8" fill="#E7DED1" stroke="#1E1E1E" stroke-width="1.5"/>
+              <text x="265" y="280" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" fill="#1E1E1E" font-size="11">VIBRATION</text>
+              <text x="265" y="295" text-anchor="middle" font-family="'Inter', sans-serif" fill="#5F5A54" font-size="9">Silent Haptic Guide</text>
+            </g>
+
+            <!-- AI processing node -->
+            <g class="interactive-node" id="node-ai" data-component="ai">
+              <rect x="390" y="130" width="130" height="80" rx="8" fill="#A3B18A" fill-opacity="0.15" stroke="#A3B18A" stroke-width="2"/>
+              <text x="455" y="165" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" fill="#1E1E1E" font-size="12">AI MODEL</text>
+              <text x="455" y="180" text-anchor="middle" font-family="'Inter', sans-serif" fill="#5F5A54" font-size="9">Biometric Anomaly Classifier</text>
+            </g>
+
+            <!-- Connection to Dashboard -->
+            <path d="M 520 170 L 580 170" fill="none" stroke="#A3B18A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+            <!-- Dashboard App node -->
+            <g class="interactive-node" id="node-dashboard" data-component="dashboard">
+              <rect x="580" y="130" width="130" height="80" rx="8" fill="#E7DED1" stroke="#1E1E1E" stroke-width="1.5"/>
+              <text x="645" y="165" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" fill="#1E1E1E" font-size="12">DASHBOARD</text>
+              <text x="645" y="180" text-anchor="middle" font-family="'Inter', sans-serif" fill="#5F5A54" font-size="9">Companion Application</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Detail Column -->
+        <div class="details-column">
+          <div class="detail-panel" id="arch-detail-panel">
+            <h3>System Node Inspector</h3>
+            <p class="detail-placeholder">
+              Click on any component node in the architecture diagram on the left (e.g. PPG Sensor, ESP32 MCU, AI Model) to inspect its core function, clinical value, and how AXIS integrates it.
+            </p>
+            <div class="detail-content" style="display: none;">
+              <span class="detail-title-val" id="detail-title">Component Title</span>
+              
+              <div class="detail-section">
+                <h5>What it does</h5>
+                <p id="detail-what">Description</p>
+              </div>
+
+              <div class="detail-section">
+                <h5>Clinical Value</h5>
+                <p id="detail-why">Description</p>
+              </div>
+
+              <div class="detail-section">
+                <h5>How AXIS Uses It</h5>
+                <p id="detail-axis">Description</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION – HARDWARE COHESION -->
+  <section class="section-padding" id="hardware" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-meta">Hardware Planning</span>
+        <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Our Core Hardware Choices</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">A compact summary of our component selections and physical wearing placement.</p>
+      </div>
+
+      <div class="hardware-compact-grid">
+        <div class="hardware-desc-box">
+          <h3 class="card-title">Selected Components</h3>
+          <ul class="canvas-note-list" style="font-size: 0.95rem;">
+            <li style="margin-bottom: 0.75rem;"><strong>ESP32 Microcontroller Core</strong>: Selected for dual-core local processing efficiency and low-energy Bluetooth (BLE) syncing.</li>
+            <li style="margin-bottom: 0.75rem;"><strong>MAX30102 PPG Biometric Sensor</strong>: A high-precision optical heart module capable of capturing individual heart pulse waveforms.</li>
+            <li style="margin-bottom: 0.75rem;"><strong>Stainless Steel EDA Contacts</strong>: Configured for high-sensitivity sweat rate measuring on the skin.</li>
+            <li style="margin-bottom: 0.75rem;"><strong>MPU6050 Accelerometer</strong>: Filters out physical motion noise, ensuring data accuracy during walking or hand gestures.</li>
+          </ul>
+        </div>
+        <div class="hardware-desc-box">
+          <h3 class="card-title">Why Wrist Placement?</h3>
+          <p class="card-desc" style="line-height: 1.6; margin-bottom: 1rem;">
+            We thoroughly analyzed mounting positions across the chest, fingers, and wrist. While chest sensors are inconvenient for everyday wear and finger rings block activities like typing, the inner wrist was selected as our optimal target location.
+          </p>
+          <p class="card-desc" style="line-height: 1.6;">
+            <strong>The inner wrist</strong> ensures reliable sensor-to-skin contact while blending naturally into our users' social environments as a clean accessory casing.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION – MOBILE APP EXPERIENCE (WALKTHROUGH TOUR) -->
+  <section class="section-padding" id="app">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-meta">Application UX</span>
+        <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Companion App Walkthrough</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">Click on any feature card below to navigate the mobile screens and explore the product walkthrough.</p>
+      </div>
+
+      <div class="app-tour-grid">
+        <!-- Mockups Stack -->
+        <div class="tour-visuals">
+          <div class="tour-mockups-stack">
+            <!-- Screen 1: Live Monitor -->
+            <div class="tour-phone-mockup" id="tour-phone-live">
+              <div class="tour-phone-screen">
+                <div class="phone-header" style="margin-bottom: 2rem;">
+                  <span class="phone-time">09:41</span>
+                  <div class="phone-status-icons">AXIS &bull; 98%</div>
+                </div>
+                <div class="phone-title" style="font-size: 1.4rem;">Calm State</div>
+                <div class="phone-subtitle">HRV 62 ms</div>
+                
+                <div class="stress-meter-wrapper" style="height: 160px;">
+                  <div class="stress-circle-bg" style="width: 140px; height: 140px; border-color: rgba(163, 177, 138, 0.15);">
+                    <span class="stress-value" style="font-size: 2.75rem;">42</span>
+                    <span class="stress-lbl">Stress Index</span>
+                  </div>
+                </div>
+                <canvas class="phone-pulse-canvas" id="phone-pulse-canvas"></canvas>
+              </div>
+            </div>
+
+            <!-- Screen 2: Weekly Report -->
+            <div class="tour-phone-mockup dimmed" id="tour-phone-insights" style="transform: scale(0.9) translateZ(-80px);">
+              <div class="tour-phone-screen">
+                <div class="phone-header">
+                  <span class="phone-time">09:41</span>
+                  <div class="phone-status-icons">AXIS &bull; 98%</div>
+                </div>
+                <div class="phone-title">Weekly Insights</div>
+                <div class="phone-subtitle">May 24 – May 30</div>
+                
+                <!-- SVG Bars -->
+                <svg viewBox="0 0 200 120" width="100%" height="110" style="margin-top: 1rem;">
+                  <line x1="10" y1="100" x2="190" y2="100" stroke="rgba(110, 106, 94, 0.2)"/>
+                  <rect x="25" y="40" width="15" height="60" rx="2" fill="var(--highlight-sage)"/>
+                  <rect x="65" y="30" width="15" height="70" rx="2" fill="var(--accent-neutral)"/>
+                  <rect x="105" y="60" width="15" height="40" rx="2" fill="var(--accent-neutral)"/>
+                  <rect x="145" y="20" width="15" height="80" rx="2" fill="var(--accent-neutral)"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Screen 3: Trigger Analysis -->
+            <div class="tour-phone-mockup dimmed" id="tour-phone-triggers" style="transform: scale(0.9) translateZ(-80px);">
+              <div class="tour-phone-screen">
+                <div class="phone-header">
+                  <span class="phone-time">09:41</span>
+                  <div class="phone-status-icons">AXIS &bull; 98%</div>
+                </div>
+                <div class="phone-title">Trigger Analysis</div>
+                <div class="phone-subtitle">Daily stress correlation</div>
+
+                <div class="app-card" style="margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                  <div style="font-size: 0.8rem; display: flex; justify-content: space-between;">
+                    <span>🎓 Deadlines</span>
+                    <strong>80% Stress</strong>
+                  </div>
+                  <div style="font-size: 0.8rem; display: flex; justify-content: space-between;">
+                    <span>🌅 Mornings</span>
+                    <strong>60% Stress</strong>
+                  </div>
+                  <div style="font-size: 0.8rem; display: flex; justify-content: space-between;">
+                    <span>🔊 Loud Rooms</span>
+                    <strong>40% Stress</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Screen 4: Emergency Support -->
+            <div class="tour-phone-mockup dimmed" id="tour-phone-support" style="transform: scale(0.9) translateZ(-80px);">
+              <div class="tour-phone-screen">
+                <div class="phone-header">
+                  <span class="phone-time">09:41</span>
+                  <div class="phone-status-icons">AXIS &bull; 98%</div>
+                </div>
+                <div class="phone-title">Support Channels</div>
+                <div class="phone-subtitle">Guided calming shortcuts</div>
+
+                <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem;">
+                  <div class="app-card" style="text-align: center; cursor: pointer;">Breathing Guide</div>
+                  <div class="app-card" style="text-align: center; cursor: pointer;">Contact Therapist</div>
+                  <div class="app-card" style="text-align: center; cursor: pointer;">Trusted contact</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Screen 5: Settings -->
+            <div class="tour-phone-mockup dimmed" id="tour-phone-settings" style="transform: scale(0.9) translateZ(-80px);">
+              <div class="tour-phone-screen">
+                <div class="phone-header">
+                  <span class="phone-time">09:41</span>
+                  <div class="phone-status-icons">AXIS &bull; 98%</div>
+                </div>
+                <div class="phone-title">Settings</div>
+                <div class="phone-subtitle">Strap configuration</div>
+
+                <div class="app-card" style="margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                  <div style="font-size: 0.85rem; display: flex; justify-content: space-between;">
+                    <span>Haptic intensity</span>
+                    <span>High</span>
+                  </div>
+                  <div style="font-size: 0.85rem; display: flex; justify-content: space-between;">
+                    <span>Quiet hours</span>
+                    <span>Active</span>
+                  </div>
+                  <div style="font-size: 0.85rem; display: flex; justify-content: space-between;">
+                    <span>Data privacy</span>
+                    <span>Enforced</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tour Annotations -->
+        <div class="tour-annotations-column">
+          <div class="annotation-pointer-card active" data-screen="live">
+            <h4>Live Monitoring</h4>
+            <p class="card-desc">Provides constant live feedback showing autonomic index thresholds, instant HRV calculations, and current skin conductance.</p>
+          </div>
+          <div class="annotation-pointer-card" data-screen="insights">
+            <h4>Weekly Insights</h4>
+            <p class="card-desc">Summarizes historical data cycles to map out weekly stress curves and identify repeating physiological stress patterns.</p>
+          </div>
+          <div class="annotation-pointer-card" data-screen="triggers">
+            <h4>Trigger Analysis</h4>
+            <p class="card-desc">Cross-references anxiety spikes against user calendar tasks to point out activities, times, or places driving stress levels.</p>
+          </div>
+          <div class="annotation-pointer-card" data-screen="support">
+            <h4>Emergency Support</h4>
+            <p class="card-desc">Offers instant links to initiate paced haptic breathing patterns or quietly alert a designated therapist or emergency contact.</p>
+          </div>
+          <div class="annotation-pointer-card" data-screen="settings">
+            <h4>Device Configuration</h4>
+            <p class="card-desc">Allows users to configure haptic vibration depth, toggle quiet time windows, and manage local data privacy parameters.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION – PRODUCT GALLERY -->
+  <section class="section-padding gallery-section" id="gallery">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-meta">Visual Gallery</span>
+        <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Product Design Gallery</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">Visualizing the minimalist industrial design casing and internal hardware stacking of the AXIS band.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- Front View -->
+        <div class="gallery-item gallery-large">
+          <img src="assets/axis_front_render.png" alt="AXIS Wearable Front Render">
+          <div class="gallery-caption">
+            <h4>Front View</h4>
+            <p>Minimalist active screen showcasing the heartbeat interval rhythm on a warm cream casing.</p>
+          </div>
+        </div>
+
+        <!-- Side View -->
+        <div class="gallery-item gallery-medium">
+          <img src="assets/axis_side_render.png" alt="AXIS Wearable Side Profile Render">
+          <div class="gallery-caption">
+            <h4>Side Profile</h4>
+            <p>Sleek, ergonomic body curvature crafted to fit comfortably and securely against wrist contours.</p>
+          </div>
+        </div>
+
+        <!-- Exploded View -->
+        <div class="gallery-item gallery-small-left">
+          <img src="assets/axis_exploded_view.png" alt="AXIS Wearable Exploded Diagram">
+          <div class="gallery-caption">
+            <h4>Exploded Internals</h4>
+            <p>Detailed architectural stacking of motherboard boards, battery cells, and outer protective bezels.</p>
+          </div>
+        </div>
+
+        <!-- Back View -->
+        <div class="gallery-item gallery-small-right">
+          <img src="assets/axis_back_view.png" alt="AXIS Wearable Back View Showing Contacts">
+          <div class="gallery-caption">
+            <h4>Sensor Contacts (Back View)</h4>
+            <p>Reveals the precise optical sensor lens and stainless steel sweat-rate conductivity nodes.</p>
+          </div>
+        </div>
+
+        <!-- Motherboard & Battery Stacking -->
+        <div class="gallery-item gallery-large" style="grid-column: span 12; height: 500px;">
+          <img src="assets/axis_wrist_wear.png" alt="AXIS Wearable Motherboard & Battery Stacking Diagram">
+          <div class="gallery-caption">
+            <h4>Motherboard & Battery Stacking</h4>
+            <p>Detailed structural stacking of the 730mAh battery cell, OLED screen layers, and wireless charging coil.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION – FUTURE SCOPE -->
+  <section class="section-padding" id="future">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-meta">Roadmap</span>
+        <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Future Product Scope</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">Planned updates to expand analytical precision and interoperability.</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">01</div>
+          <h3 class="card-title">ML Personalization</h3>
+          <p class="card-desc">Training neural models locally on smartphones to accommodate user heart rhythm variances and sweat rate baselines.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">02</div>
+          <h3 class="card-title">Therapist Console</h3>
+          <p class="card-desc">A secure, clinical web dashboard enabling users to export physiological anxiety charts to their therapist.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">03</div>
+          <h3 class="card-title">Sleep Syncing</h3>
+          <p class="card-desc">Correlating sleep latency, REM duration, and night sweats with daytime stress index baselines.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">04</div>
+          <h3 class="card-title">Smartwatch SDK</h3>
+          <p class="card-desc">Porting PatternSense AI algorithms to Apple Watch OS and Wear OS platforms as background monitoring services.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION – REFLECTIONS -->
+  <section class="section-padding" id="reflections" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-meta">Reflections</span>
+        <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Key Lessons Learned</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">Essential takeaways from managing our double-diamond design process.</p>
+      </div>
+
+      <div class="card-grid" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="card" style="background: var(--bg-primary);">
+          <h3 class="card-title">Research Rules Pivots</h3>
+          <p class="card-desc">We initially intended to work on older adults monitoring, but user feedback immediately steered the project towards the under-addressed stress and panic issues of students and professionals.</p>
+        </div>
+        <div class="card" style="background: var(--bg-primary);">
+          <h3 class="card-title">Value Simplicity over Complexity</h3>
+          <p class="card-desc">Users actively dislike complicated dashboards and visual notification alerts when stressed. A quiet wrist device that just hums rhythmic biofeedback proved far more appealing.</p>
+        </div>
+        <div class="card" style="background: var(--bg-primary);">
+          <h3 class="card-title">Detection is Easier than Calming</h3>
+          <p class="card-desc">While extracting clean biometrics is a technical task, designing haptics that actually soothe and de-escalate anxiety demands severe empathy, timing, and sensory discretion.</p>
+        </div>
+        <div class="card" style="background: var(--bg-primary);">
+          <h3 class="card-title">Privacy is Non-Negotiable</h3>
+          <p class="card-desc">Autonomic stress mapping captures highly vulnerable biometric spikes. Designing localized processing databases is vital for preserving user agency and product trust.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION – TEAM AXIS -->
+  <section class="section-padding" id="team">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-meta">Our Team</span>
+        <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Team AXIS</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">The collaborative group responsible for the research, visual designs, and systems mapping.</p>
+      </div>
+
+      <div class="team-grid">
+        <!-- Member 1: Susrutha -->
+        <div class="team-card team-lead">
+          <div class="team-avatar">S</div>
+          <h3 class="team-name">Susrutha</h3>
+          <div class="team-role">Primary Website Engineering & Product Design</div>
+          <p class="team-contribution">Coordinated the website system layout, built our industrial watch concepts, managed survey distributions, and shared in primary user interviews.</p>
+          <div class="team-skills">
+            <span class="skill-tag">Web Development</span>
+            <span class="skill-tag">Watch Design</span>
+            <span class="skill-tag">User Interviews</span>
+          </div>
+        </div>
+
+        <!-- Member 2: Samiksha -->
+        <div class="team-card">
+          <div class="team-avatar">S</div>
+          <h3 class="team-name">Samiksha</h3>
+          <div class="team-role">Schematic Diagrams & Architectures</div>
+          <p class="team-contribution">Mapped our hardware block structures, designed sensor circuit pathways, and shared in secondary literature studies and user surveys.</p>
+          <div class="team-skills">
+            <span class="skill-tag">Schematics</span>
+            <span class="skill-tag">System Mappings</span>
+            <span class="skill-tag">Research</span>
+          </div>
+        </div>
+
+        <!-- Member 3: Shylika -->
+        <div class="team-card">
+          <div class="team-avatar">S</div>
+          <h3 class="team-name">Shylika</h3>
+          <div class="team-role">Thesis Formulation & Synthesis</div>
+          <p class="team-contribution">Drafted our core project thesis, structured our clinical stress studies, and shared in survey planning and user interviews.</p>
+          <div class="team-skills">
+            <span class="skill-tag">Project Thesis</span>
+            <span class="skill-tag">Literature Studies</span>
+            <span class="skill-tag">Surveys</span>
+          </div>
+        </div>
+
+        <!-- Member 4: Nikhil Sai -->
+        <div class="team-card">
+          <div class="team-avatar">N</div>
+          <h3 class="team-name">Nikhil Sai</h3>
+          <div class="team-role">Poster Representation & Visuals</div>
+          <p class="team-contribution">Created our project presentation posters, developed data graphic structures, and shared in secondary research and user interviews.</p>
+          <div class="team-skills">
+            <span class="skill-tag">Poster Design</span>
+            <span class="skill-tag">Data Graphics</span>
+            <span class="skill-tag">User Research</span>
+          </div>
+        </div>
+
+        <!-- Member 5: Indravadan -->
+        <div class="team-card">
+          <div class="team-avatar">I</div>
+          <h3 class="team-name">Indravadan</h3>
+          <div class="team-role">Watch Concepts & Website Engineering</div>
+          <p class="team-contribution">Collaborated on watch industrial casings, supported website front-end coding, and shared in primary user interviews and surveys.</p>
+          <div class="team-skills">
+            <span class="skill-tag">Watch Design</span>
+            <span class="skill-tag">Web Coding</span>
+            <span class="skill-tag">Surveys</span>
+          </div>
+        </div>
+
+        <!-- Member 6: Abhijeeth -->
+        <div class="team-card">
+          <div class="team-avatar">A</div>
+          <h3 class="team-name">Abhijeeth</h3>
+          <div class="team-role">Watch Concepts & Website Engineering</div>
+          <p class="team-contribution">Collaborated on watch industrial casings, supported website front-end coding, and shared in primary user interviews and surveys.</p>
+          <div class="team-skills">
+            <span class="skill-tag">Watch Design</span>
+            <span class="skill-tag">Web Coding</span>
+            <span class="skill-tag">Surveys</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <h2>AXIS</h2>
+          <p>Catching rising stress patterns before they become severe. An academic design-thinking project by Team AXIS.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <div class="footer-links">
+            <a href="#understanding" class="footer-link">The Problem</a>
+            <a href="#overview" class="footer-link">Overview</a>
+            <a href="#insights" class="footer-link">Research</a>
+            <a href="#concepts" class="footer-link">Concepts</a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Resources</h3>
+          <div class="footer-links">
+            <a href="#architecture" class="footer-link">System Architecture</a>
+            <a href="#hardware" class="footer-link">Hardware Specifications</a>
+            <a href="#app" class="footer-link">Companion Application</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Team AXIS. All rights reserved.</p>
+        <p>Built as a premium Design Thinking Showcase portfolio.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
